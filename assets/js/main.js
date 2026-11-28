@@ -37,7 +37,13 @@ const translations = {
     about_p2: "Our goal is to make each guide clear, useful and based on hands-on testing or reliable documentation. Device compatibility and software versions should be stated whenever they matter.",
     about_h3: "Videos and articles",
     about_p3: "Some articles include an embedded YouTube video alongside written instructions, screenshots and additional notes. The written article should provide useful context beyond the video itself.",
-    about_disclaimer: "This is an independent technology tips website and is not affiliated with Apple, Google, Samsung or Xiaomi."
+    about_disclaimer: "This is an independent technology tips website and is not affiliated with Apple, Google, Samsung or Xiaomi.",
+    contact_eyebrow: "GET IN TOUCH",
+    contact_title: "Contact",
+    contact_lead: "Have a correction, tutorial idea or collaboration inquiry?",
+    contact_p1: "For questions about an article, to suggest a topic or report an issue, contact us directly via email below.",
+    contact_email_label: "Email:",
+    contact_p2: "Please do not publish private information in public comments or messages."
   },
   vi: {
     nav_home: "Trang chủ",
@@ -77,7 +83,13 @@ const translations = {
     about_p2: "Mục tiêu của chúng tôi là làm cho mỗi bài hướng dẫn rõ ràng, dễ áp dụng, dựa trên trải nghiệm thực tế hoặc tài liệu đáng tin cậy. Khả năng tương thích thiết bị và phiên bản phần mềm sẽ được nêu rõ khi cần thiết.",
     about_h3: "Video và bài viết",
     about_p3: "Một số bài viết có kèm video YouTube nhúng bên cạnh hướng dẫn chữ, ảnh chụp màn hình và ghi chú bổ sung. Bài viết sẽ cung cấp thêm ngữ cảnh hữu ích ngoài nội dung video.",
-    about_disclaimer: "Đây là website chia sẻ mẹo công nghệ độc lập và không liên kết với Apple, Google, Samsung hay Xiaomi."
+    about_disclaimer: "Đây là website chia sẻ mẹo công nghệ độc lập và không liên kết với Apple, Google, Samsung hay Xiaomi.",
+    contact_eyebrow: "KẾT NỐI",
+    contact_title: "Liên hệ",
+    contact_lead: "Bạn có góp ý chỉnh sửa, ý tưởng bài hướng dẫn hoặc lời mời hợp tác?",
+    contact_p1: "Nếu có câu hỏi về bài viết, muốn đề xuất chủ đề mới hoặc báo lỗi, hãy liên hệ trực tiếp với chúng tôi qua email bên dưới.",
+    contact_email_label: "Email:",
+    contact_p2: "Vui lòng không đăng tải thông tin cá nhân riêng tư trong các bình luận hoặc tin nhắn công khai."
   }
 };
 

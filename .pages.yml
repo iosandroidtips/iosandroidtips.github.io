@@ -1,0 +1,138 @@
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  rename: safe
+  extensions: [jpg, jpeg, png, webp, gif, svg]
+
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: _posts
+    filename:
+      template: "{year}-{month}-{day}-{title}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [title, lang, category, date, published]
+      primary: title
+      sort: date
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+        options:
+          format: "yyyy-MM-dd"
+      - name: lang
+        label: Article language
+        type: select
+        required: true
+        options:
+          values:
+            - label: English
+              value: en
+            - label: Tiếng Việt
+              value: vi
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - iPhone & iOS
+            - Samsung One UI
+            - Xiaomi HyperOS
+            - Android Apps
+            - Tutorials
+      - name: excerpt
+        label: Short description
+        type: text
+        required: true
+        options:
+          maxlength: 260
+      - name: cover
+        label: Cover image
+        type: image
+        options:
+          path: assets/uploads
+          extensions: [jpg, jpeg, png, webp]
+      - name: youtube_id
+        label: YouTube video ID
+        type: string
+        description: "Paste only the video ID, not the full YouTube URL. Leave blank if there is no video."
+      - name: tags
+        label: Tags (comma-separated)
+        type: string
+      - name: published
+        label: Published
+        type: boolean
+      - name: body
+        label: Article content
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+          switcher: true
+
+  - name: about
+    label: About page
+    type: file
+    path: about.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: permalink
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+  - name: contact
+    label: Contact page
+    type: file
+    path: contact.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: permalink
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+  - name: privacy
+    label: Privacy policy
+    type: file
+    path: privacy.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: permalink
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          format: markdown
+          media: false

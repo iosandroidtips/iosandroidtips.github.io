@@ -1,12 +1,17 @@
 ---
-title: "Hướng dẫn tùy chỉnh giao diện Xiaomi HyperOS"
+title: Cài Giao Diện ColorOS 17 Trên Xiaomi
 date: 2026-11-04
 lang: vi
-category: "Xiaomi HyperOS"
-excerpt: "Bài viết mẫu tiếng Việt để bạn xem cách đăng bài song ngữ, thêm ảnh bìa và nhúng video YouTube."
-cover: /assets/images/default-cover.svg
-youtube_id: ""
-tags: "Xiaomi, HyperOS, theme, thủ thuật"
+category: Xiaomi HyperOS
+excerpt: >-
+  Cài giao diện ColorOS 17 cho điện thoại Xiaomi, chủ đề file MTZ có thể cài đặt
+  được trên Xiaomi Quốc Tế thông qua Zyper app trên Cửa Hàng Play và cài thông
+  qua HyperTheme nếu là Xiaomi Nội Địa,
+
+  Lấy file ở Telegram Mi Studio: https://t.me/mistudiovn/132
+cover: /assets/uploads/2026-11-2811-01-46.jpg
+youtube_id: KV81OEA89YA
+tags: Xiaomi, HyperOS, theme, thủ thuật
 published: true
 ---
 ## Giới thiệu

@@ -1178,3 +1178,44 @@ input {
     justify-content: center;
   }
 }
+
+.phone-img {
+  position: absolute;
+  height: 310px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 45px rgba(3, 7, 18, 0.8));
+  transition: transform 0.3s ease;
+}
+
+.phone-back {
+  transform: translate(-55px, 0px) rotate(-11deg) scale(0.92);
+  z-index: 1;
+}
+
+.phone-front {
+  transform: translate(35px, 15px) rotate(10deg);
+  z-index: 2;
+}
+
+.hero-art:hover .phone-back {
+  transform: translate(-65px, -5px) rotate(-14deg) scale(0.94);
+}
+
+.hero-art:hover .phone-front {
+  transform: translate(45px, 10px) rotate(8deg) scale(1.02);
+}
+
+@media (max-width: 650px) {
+  .phone-img {
+    height: 220px;
+  }
+
+  .phone-back {
+    transform: translate(-35px, -5px) rotate(-11deg) scale(0.9);
+  }
+
+  .phone-front {
+    transform: translate(25px, 5px) rotate(10deg);
+  }
+}

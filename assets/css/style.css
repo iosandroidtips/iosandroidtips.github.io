@@ -1219,3 +1219,10 @@ input {
     transform: translate(25px, 5px) rotate(10deg);
   }
 }
+
+.phone-front {
+  transform: translate(35px, 15px) rotate(10deg);
+  z-index: 2;
+  filter: drop-shadow(0 22px 45px rgba(3, 7, 18, 0.85))
+          drop-shadow(0 0 14px rgba(168, 85, 247, 0.28));
+}

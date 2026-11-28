@@ -1,13 +1,13 @@
 ---
-title: "How to Customize Gesture Navigation on Samsung One UI"
+title: How to Customize Gesture Navigation on Samsung One UI
 date: 2026-11-04
 lang: en
-category: "Samsung One UI"
-excerpt: "A sample article showing how to structure a Samsung tutorial, embed a YouTube video and add device compatibility notes."
+category: Samsung One UI
+excerpt: A sample article showing how to structure a Samsung tutorial, embed a
+  YouTube video and add device compatibility notes.
 cover: /assets/images/default-cover.svg
-youtube_id: ""
-tags: "Samsung, One UI, gesture navigation, tutorial"
-published: true
+tags: Samsung, One UI, gesture navigation, tutorial
+published: false
 ---
 ## Before you start
 

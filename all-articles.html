@@ -1,0 +1,15 @@
+---
+layout: default
+title: All Articles
+description: Browse all iPhone and Android tutorials.
+permalink: /all-articles.html
+---
+<section class="page-hero"><p class="eyebrow">THE KNOWLEDGE LIBRARY</p><h1 data-i18n="all_heading">All tutorials</h1><p data-i18n="all_intro">Browse practical guides for your favorite devices.</p></section>
+<section class="section"><div class="filter-row"><div class="filter-pills"><button class="filter-pill active" data-filter="all">All</button><button class="filter-pill" data-filter="iPhone & iOS">iPhone & iOS</button><button class="filter-pill" data-filter="Samsung One UI">Samsung One UI</button><button class="filter-pill" data-filter="Xiaomi HyperOS">Xiaomi HyperOS</button><button class="filter-pill" data-filter="Android Apps">Android Apps</button></div></div>
+<div class="post-grid" id="all-posts">
+{% assign visible_posts = site.posts | where_exp: "post", "post.published != false" %}
+{% for post in visible_posts %}{% include post-card.html post=post %}{% endfor %}
+</div></section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const buttons=document.querySelectorAll('[data-filter]');buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('#all-posts .post-card').forEach(card=>{const cat=card.querySelector('.card-category')?.textContent.trim();card.hidden=b.dataset.filter!=='all'&&cat!==b.dataset.filter;});}));});
+</script>

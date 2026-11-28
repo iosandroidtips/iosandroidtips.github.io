@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="robots" content="index,follow">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <!-- AdSense: after approval, paste the exact site verification/ad code supplied by Google here. -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">i<span>+</span></span><span>iOS <b>&</b> Android Tips<small>SMARTER PHONE. BETTER LIFE.</small></span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}" data-i18n="nav_home">Home</a>
+        <a href="{{ '/all-articles.html' | relative_url }}" data-i18n="nav_articles">Articles</a>
+        <a href="{{ '/about.html' | relative_url }}" data-i18n="nav_about">About</a>
+        <a href="{{ '/contact.html' | relative_url }}" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-toggle" id="language-toggle" aria-label="Switch language">VI</button>
+        <button class="search-toggle" id="search-open" aria-label="Open search">⌕</button>
+      </div>
+    </div>
+    <div class="search-panel" id="search-panel" hidden>
+      <form action="{{ '/search.html' | relative_url }}" method="get"><input type="search" name="q" placeholder="Search tutorials..." aria-label="Search tutorials"><button type="submit">Search</button></form>
+    </div>
+  </header>
+  <main id="main" class="site-main">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div><a class="brand brand-footer" href="{{ '/' | relative_url }}"><span class="brand-mark">i<span>+</span></span><span>iOS <b>&</b> Android Tips<small>SMARTER PHONE. BETTER LIFE.</small></span></a><p data-i18n="footer_desc">Practical smartphone tutorials, tips and technology guides.</p></div>
+      <div><h3 data-i18n="footer_explore">Explore</h3><a href="/category.html?name=iPhone%20%26%20iOS">iPhone & iOS</a><a href="/category.html?name=Samsung%20One%20UI">Samsung One UI</a><a href="/category.html?name=Xiaomi%20HyperOS">Xiaomi HyperOS</a><a href="/category.html?name=Android%20Apps">Android Apps</a></div>
+      <div><h3 data-i18n="footer_info">Information</h3><a href="/about.html" data-i18n="nav_about">About</a><a href="/contact.html" data-i18n="nav_contact">Contact</a><a href="/privacy.html" data-i18n="privacy">Privacy policy</a></div>
+    </div>
+    <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} iOS & Android Tips.</span><span data-i18n="footer_note">Independent technology tips and tutorials.</span></div>
+  </footer>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

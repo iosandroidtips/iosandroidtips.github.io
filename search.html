@@ -1,0 +1,11 @@
+---
+layout: default
+title: Search
+description: Search iOS and Android tutorials.
+permalink: /search.html
+---
+<section class="page-hero"><p class="eyebrow">FIND YOUR ANSWER</p><h1 data-i18n="search_heading">Search tutorials</h1><form id="search-form" class="large-search"><input id="search-query" type="search" placeholder="Try “One UI gestures” or “iPhone Wi-Fi”"><button class="button" type="submit">Search</button></form></section>
+<section class="section"><div class="post-grid" id="search-results"></div><p id="search-empty" class="empty-state">Enter a keyword to search our articles.</p></section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('q')||'';const input=document.getElementById('search-query');input.value=q;const results=document.getElementById('search-results'),empty=document.getElementById('search-empty');fetch('/search.json').then(r=>r.json()).then(posts=>{function run(){const term=input.value.trim().toLowerCase();results.innerHTML='';if(!term){empty.textContent='Enter a keyword to search our articles.';empty.hidden=false;return;}const found=posts.filter(p=>(p.title+' '+p.excerpt+' '+p.category+' '+p.tags).toLowerCase().includes(term));empty.hidden=found.length>0;empty.textContent=found.length?'': 'No matching tutorials found.';found.forEach(p=>{const a=document.createElement('article');a.className='post-card';a.innerHTML=`<a class="card-image" href="${p.url}"><div class="card-placeholder"><span>iOS & Android Tips</span></div><span class="card-category">${p.category}</span></a><div class="card-body"><div class="card-meta">${p.date} · ${p.lang.toUpperCase()}</div><h3><a href="${p.url}"></a></h3><p></p><a class="read-more" href="${p.url}">Read tutorial ↗</a></div>`;a.querySelector('h3 a').textContent=p.title;a.querySelector('.card-body p').textContent=p.excerpt;results.appendChild(a);});}document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();run();});run();}).catch(()=>{empty.textContent='Search is temporarily unavailable.';});});
+</script>

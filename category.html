@@ -1,0 +1,14 @@
+---
+layout: default
+title: Category
+description: Browse technology tutorials by category.
+permalink: /category.html
+---
+<section class="page-hero"><p class="eyebrow">EXPLORE BY TOPIC</p><h1 id="category-title">Category</h1><p data-i18n="category_intro">Guides, tips and how-tos in this topic.</p></section>
+<section class="section"><div class="post-grid" id="category-posts">
+{% assign visible_posts = site.posts | where_exp: "post", "post.published != false" %}
+{% for post in visible_posts %}<article class="post-card" data-category="{{ post.category | escape }}"><a class="card-image" href="{{ post.url | relative_url }}">{% if post.cover and post.cover != "" %}<img src="{{ post.cover | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">{% else %}<div class="card-placeholder"><span>iOS <b>&</b> Android Tips</span></div>{% endif %}<span class="card-category">{{ post.category }}</span></a><div class="card-body"><div class="card-meta"><time>{{ post.date | date: "%b %d, %Y" }}</time><span>{{ post.lang | upcase }}</span></div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p><a class="read-more" href="{{ post.url | relative_url }}">Read tutorial ↗</a></div></article>{% endfor %}
+</div><p id="no-category-posts" class="empty-state" hidden>No articles in this category yet.</p></section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const name=new URLSearchParams(location.search).get('name')||'All topics';document.getElementById('category-title').textContent=name;let count=0;document.querySelectorAll('#category-posts [data-category]').forEach(card=>{const match=card.dataset.category===name;card.hidden=!match;if(match)count++;});document.getElementById('no-category-posts').hidden=count!==0;});
+</script>

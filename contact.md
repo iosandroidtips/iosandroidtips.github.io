@@ -4,11 +4,13 @@ title: Contact
 description: Contact iOS & Android Tips.
 permalink: /contact.html
 ---
-<section class="page-hero"><p class="eyebrow">GET IN TOUCH</p><h1>Contact</h1><p>Have a correction, tutorial idea or collaboration inquiry?</p></section>
+<section class="page-hero">
+  <p class="eyebrow" data-i18n="contact_eyebrow">GET IN TOUCH</p>
+  <h1 data-i18n="contact_title">Contact</h1>
+  <p data-i18n="contact_lead">Have a correction, tutorial idea or collaboration inquiry?</p>
+</section>
 <section class="prose narrow">
-For questions about an article, suggest a topic or report an issue, contact the site owner by adding your preferred public email address here before publishing.
-
-**Email:** replace-with-your-email@example.com
-
-Please do not publish private information in public comments or messages.
+  <p data-i18n="contact_p1">For questions about an article, to suggest a topic or report an issue, contact us directly via email below.</p>
+  <p><strong data-i18n="contact_email_label">Email:</strong> <a href="mailto:meohaydienthoai.yt@gmail.com">meohaydienthoai.yt@gmail.com</a></p>
+  <p data-i18n="contact_p2">Please do not publish private information in public comments or messages.</p>
 </section>

@@ -12,7 +12,7 @@ excerpt: >-
 cover: /assets/uploads/2026-11-2811-01-46.jpg
 youtube_id: KV81OEA89YA
 tags: Xiaomi, HyperOS, theme, thủ thuật
-published: true
+published: false
 ---
 ## Giới thiệu
 

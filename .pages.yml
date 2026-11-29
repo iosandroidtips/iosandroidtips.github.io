@@ -80,7 +80,7 @@ content:
         type: rich-text
         options:
           format: markdown
-          media: false
+          media: true
           switcher: true
 
   - name: about
@@ -99,7 +99,7 @@ content:
         type: rich-text
         options:
           format: markdown
-          media: false
+          media: true
 
   - name: contact
     label: Contact page
@@ -117,7 +117,7 @@ content:
         type: rich-text
         options:
           format: markdown
-          media: false
+          media: true
 
   - name: privacy
     label: Privacy policy
@@ -135,4 +135,4 @@ content:
         type: rich-text
         options:
           format: markdown
-          media: false
+          media: true

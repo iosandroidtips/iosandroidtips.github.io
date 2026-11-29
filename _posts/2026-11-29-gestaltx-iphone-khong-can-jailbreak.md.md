@@ -63,7 +63,7 @@ Ngoài những tùy chỉnh hệ thống, GestaltX còn có thể được sử 
 
 GestaltX hoạt động thông qua việc chỉnh sửa dữ liệu MobileGestalt trên thiết bị. Người dùng cần lựa chọn những tùy chọn phù hợp, thực hiện thay đổi và áp dụng cấu hình tương ứng để kiểm tra kết quả.
 
-Nếu bạn muốn xem quy trình thực hiện cụ thể, cách sử dụng từng tính năng và những lưu ý trong quá trình thiết lập, hãy tham khảo video hướng dẫn chi tiết trong bài viết hoặc [ở đây](https://www.youtube.com/watch?v=LNo73fH9Y4w).
+Nếu bạn muốn xem quy trình thực hiện cụ thể, cách sử dụng từng tính năng và những lưu ý trong quá trình thiết lập, hãy tham khảo video hướng dẫn chi tiết cuối bài viết hoặc [ở đây](https://www.youtube.com/watch?v=LNo73fH9Y4w).
 
 Lưu ý về khả năng tương thích và rủi ro
 

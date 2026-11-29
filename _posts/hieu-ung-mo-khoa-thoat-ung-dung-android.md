@@ -30,13 +30,10 @@ Những hiệu ứng nổi bật:
 
 Trong mục Effects, Wallpics cung cấp nhiều kiểu hiệu ứng khác nhau để người dùng lựa chọn, chẳng hạn như:
 
-* Hiệu ứng giọt nước: Tạo cảm giác hình ảnh biến đổi với những chuyển động mềm mại.
-
-* Hiệu ứng lục giác: Mang đến phong cách chuyển cảnh hình học độc đáo.
-
-* Hiệu ứng lật: Tạo cảm giác hình ảnh được lật hoặc chuyển đổi theo một cách thú vị.
-
-* Hiệu ứng đường viền sáng: Làm nổi bật các đường nét bằng ánh sáng khi hiệu ứng xuất hiện.
+- Hiệu ứng giọt nước: Tạo cảm giác hình ảnh biến đổi với những chuyển động mềm mại.
+- Hiệu ứng lục giác: Mang đến phong cách chuyển cảnh hình học độc đáo.
+- Hiệu ứng lật: Tạo cảm giác hình ảnh được lật hoặc chuyển đổi theo một cách thú vị.
+- Hiệu ứng đường viền sáng: Làm nổi bật các đường nét bằng ánh sáng khi hiệu ứng xuất hiện.
 
 Ngoài ra, người dùng còn có thể điều chỉnh tốc độ xuất hiện của hiệu ứng để phù hợp với sở thích và phong cách sử dụng.
 

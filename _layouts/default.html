@@ -3,9 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#101827" id="meta-theme-color">
   <meta name="robots" content="index,follow">
   {% seo %}
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('site-theme');
+        var theme = savedTheme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#eef3fa' : '#101827');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -24,8 +37,9 @@
         <a href="{{ '/contact.html' | relative_url }}" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" id="language-toggle" aria-label="Switch language">VI</button>
-        <button class="search-toggle" id="search-open" aria-label="Open search">⌕</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch Light / Dark mode">☀</button>
+        <button class="lang-toggle" id="language-toggle" type="button" aria-label="Switch language">VI</button>
+        <button class="search-toggle" id="search-open" type="button" aria-label="Open search">⌕</button>
       </div>
     </div>
     <div class="search-panel" id="search-panel" hidden>
@@ -42,5 +56,34 @@
     <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} iOS & Android Tips.</span><span data-i18n="footer_note">Independent technology tips and tutorials.</span></div>
   </footer>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var metaTheme = document.getElementById('meta-theme-color');
+      if (!btn) return;
+
+      function syncButton(theme) {
+        var isLight = theme === 'light';
+        btn.textContent = isLight ? '☾' : '☀';
+        btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isLight ? '#eef3fa' : '#101827');
+        }
+      }
+
+      var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      syncButton(currentTheme);
+
+      btn.addEventListener('click', function () {
+        var nowLight = document.documentElement.getAttribute('data-theme') === 'light';
+        var nextTheme = nowLight ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        try {
+          localStorage.setItem('site-theme', nextTheme);
+        } catch (e) {}
+        syncButton(nextTheme);
+      });
+    })();
+  </script>
 </body>
 </html>

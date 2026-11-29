@@ -16,10 +16,10 @@ layout: default
   {% endif %}
   <div class="article-layout">
     <div class="article-content">
+      <div class="prose">{{ content }}</div>
       {% if page.youtube_id and page.youtube_id != "" %}
       <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}" title="YouTube video: {{ page.title | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       {% endif %}
-      <div class="prose">{{ content }}</div>
       <div class="article-share"><strong data-i18n="share_article">Found this useful? Share it.</strong><button id="copy-link">Copy article link</button></div>
     </div>
     <aside class="article-sidebar">

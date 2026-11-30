@@ -1,4 +1,3 @@
-
 media:
   input: assets/uploads
   output: /assets/uploads
@@ -10,14 +9,12 @@ content:
     label: Articles
     type: collection
     path: _posts
-    filename:
-      template: "{year}-{month}-{day}-{title}.md"
-      field: create
+    filename: "{year}-{month}-{day}-{title}.md"
     format: yaml-frontmatter
     view:
       fields: [title, lang, category, date, published]
       primary: title
-      sort: date
+      sort: [date, title]
       default:
         sort: date
         order: desc
@@ -30,10 +27,8 @@ content:
         label: Publish date
         type: date
         required: true
-        options:
-          format: "yyyy-MM-dd"
       - name: lang
-        label: Article language
+        label: Language
         type: select
         required: true
         options:
@@ -70,7 +65,7 @@ content:
         type: string
         description: "Paste only the video ID, not the full YouTube URL. Leave blank if there is no video."
       - name: tags
-        label: Tags (comma-separated)
+        label: Tags
         type: string
       - name: published
         label: Published
@@ -81,7 +76,6 @@ content:
         options:
           format: markdown
           media: true
-          switcher: true
 
   - name: about
     label: About page
@@ -90,12 +84,16 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
+        label: Title
         type: string
       - name: description
+        label: Description
         type: text
       - name: permalink
+        label: Permalink
         type: string
       - name: body
+        label: Content
         type: rich-text
         options:
           format: markdown
@@ -108,12 +106,16 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
+        label: Title
         type: string
       - name: description
+        label: Description
         type: text
       - name: permalink
+        label: Permalink
         type: string
       - name: body
+        label: Content
         type: rich-text
         options:
           format: markdown
@@ -126,12 +128,16 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
+        label: Title
         type: string
       - name: description
+        label: Description
         type: text
       - name: permalink
+        label: Permalink
         type: string
       - name: body
+        label: Content
         type: rich-text
         options:
           format: markdown

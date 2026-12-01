@@ -7,7 +7,7 @@ excerpt: >-
   Hướng dẫn sử dụng Camlo để tạo hình nền động cho màn hình khóa iPhone với hiệu
   ứng hoa anh đào, tuyết rơi, cực quang và chiều sâu 3D. Tùy chỉnh ảnh, video và
   hiệu ứng trên iOS 26 trở lên mà không cần Jailbreak.
-cover: /assets/uploads/1000098663-converted.webp
+cover: /assets/uploads/img-9942.webp
 youtube_id: RvjNqlN31Zg
 tags: >-
   Camlo iOS, Camlo IPA, hình nền động iPhone, hiệu ứng màn hình khóa iPhone, tùy

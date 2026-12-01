@@ -100,6 +100,14 @@ function setLanguage(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   });
+  // Nội dung bài viết song ngữ: <div data-lang="vi">…</div> và <div data-lang="en">…</div>
+  // Nếu trang chỉ có một ngôn ngữ thì hiển thị nguyên, không bị trống.
+  const langBlocks = document.querySelectorAll("[data-lang]");
+  const hasLang = Array.from(langBlocks).some(el => el.dataset.lang === lang);
+  langBlocks.forEach(el => {
+    el.hidden = hasLang && el.dataset.lang !== lang;
+  });
+
   const toggle = document.getElementById("language-toggle");
   if (toggle) toggle.textContent = lang === "en" ? "VI" : "EN";
   try {
@@ -108,9 +116,9 @@ function setLanguage(lang) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  let lang = "en";
+  let lang = "vi";
   try {
-    lang = localStorage.getItem("site-language") || "en";
+    lang = localStorage.getItem("site-language") || "vi";
   } catch (e) {}
   setLanguage(lang);
 

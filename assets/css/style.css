@@ -1509,3 +1509,174 @@ html[data-theme="light"] .phone-img {
     transform: translate(25px, 5px) rotate(10deg);
   }
 }
+
+/* ==========================================================
+   FIX: Tràn ngang (horizontal overflow) trên Chrome Android
+   Khối này nằm cuối file nên ghi đè các quy tắc phía trên.
+   ========================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip; /* clip không tạo scroll container nên header sticky vẫn hoạt động */
+}
+
+/* Không dùng 100vw (Android tính cả thanh cuộn) */
+.site-footer {
+  padding-left: max(24px, calc((100% - 1132px) / 2));
+  padding-right: max(24px, calc((100% - 1132px) / 2));
+}
+
+/* Grid: cho phép cột co lại, tránh nội dung đẩy rộng hơn màn hình */
+.hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.category-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.footer-main {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.hero h1,
+.page-hero h1,
+.article-header h1 {
+  overflow-wrap: break-word;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.brand-mark,
+.header-actions,
+.menu-toggle {
+  flex-shrink: 0;
+}
+
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 850px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article-sidebar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .header-inner {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  /* Phần chữ logo được phép co lại, dòng slogan rút gọn bằng dấu … nếu thiếu chỗ */
+  .brand > :not(.brand-mark) {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 7.5px;
+    letter-spacing: 0.9px;
+  }
+
+  .theme-toggle,
+  .lang-toggle,
+  .search-toggle,
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .menu-toggle {
+    margin-left: 0;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  /* Menu mở ra luôn bám ngay dưới header, không phụ thuộc chiều cao header */
+  .main-nav {
+    top: 100%;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .article-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .header-inner {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .theme-toggle,
+  .lang-toggle,
+  .search-toggle,
+  .menu-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header-actions {
+    gap: 3px;
+  }
+}

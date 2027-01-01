@@ -93,6 +93,88 @@ const translations = {
   }
 };
 
+// ===== Dòng thông tin bài viết: thời gian, số từ, lượt xem (GoatCounter) =====
+const GOATCOUNTER_CODE = "trantantech";
+
+const metaText = {
+  vi: {
+    today: "Hôm nay",
+    yesterday: "Hôm qua",
+    days: n => `${n} ngày trước`,
+    weeks: n => `${n} tuần trước`,
+    months: n => `${n} tháng trước`,
+    years: n => `${n} năm trước`,
+    views: (raw, text) => `${text} lượt xem`,
+    words: text => `${text} từ`
+  },
+  en: {
+    today: "Today",
+    yesterday: "Yesterday",
+    days: n => `${n} day${n > 1 ? "s" : ""} ago`,
+    weeks: n => `${n} week${n > 1 ? "s" : ""} ago`,
+    months: n => `${n} month${n > 1 ? "s" : ""} ago`,
+    years: n => `${n} year${n > 1 ? "s" : ""} ago`,
+    views: (raw, text) => (raw === 1 ? "1 view" : `${text} views`),
+    words: text => `${text} words`
+  }
+};
+
+function renderMeta(lang) {
+  const t = metaText[lang] || metaText.en;
+  const locale = lang === "vi" ? "vi-VN" : "en-US";
+
+  document.querySelectorAll("time[data-date]").forEach(el => {
+    const [y, mo, d] = el.dataset.date.split("-").map(Number);
+    if (!y) return;
+    const posted = new Date(y, mo - 1, d);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today - posted) / 86400000);
+    const full = posted.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
+    el.title = full;
+    if (days < 0) {
+      el.textContent = full;
+    } else if (days === 0) {
+      el.textContent = t.today;
+    } else if (days === 1) {
+      el.textContent = t.yesterday;
+    } else if (days < 7) {
+      el.textContent = t.days(days);
+    } else if (days < 30) {
+      el.textContent = t.weeks(Math.floor(days / 7));
+    } else if (days < 365) {
+      el.textContent = t.months(Math.floor(days / 30));
+    } else {
+      el.textContent = t.years(Math.floor(days / 365));
+    }
+  });
+
+  document.querySelectorAll("[data-words]").forEach(el => {
+    el.textContent = t.words(Number(el.dataset.words).toLocaleString(locale));
+  });
+
+  document.querySelectorAll(".post-views[data-count]").forEach(el => {
+    const raw = Number(el.dataset.count);
+    const label = el.querySelector(".post-views-text");
+    if (!label || Number.isNaN(raw)) return;
+    label.textContent = t.views(raw, raw.toLocaleString(locale));
+    el.hidden = false;
+  });
+}
+
+function loadViews() {
+  document.querySelectorAll(".post-views[data-views-path]").forEach(el => {
+    const url = `https://${GOATCOUNTER_CODE}.goatcounter.com/counter/${encodeURIComponent(el.dataset.viewsPath)}.json`;
+    fetch(url)
+      .then(res => (res.status === 404 ? { count: "0" } : res.ok ? res.json() : Promise.reject()))
+      .then(data => {
+        el.dataset.count = String(data.count).replace(/[^\d]/g, "") || "0";
+        renderMeta(document.documentElement.lang);
+      })
+      .catch(() => {});
+  });
+}
+
 function setLanguage(lang) {
   const dict = translations[lang] || translations.en;
   document.documentElement.lang = lang;
@@ -108,6 +190,8 @@ function setLanguage(lang) {
     el.hidden = hasLang && el.dataset.lang !== lang;
   });
 
+  renderMeta(lang);
+
   const toggle = document.getElementById("language-toggle");
   if (toggle) toggle.textContent = lang === "en" ? "VI" : "EN";
   try {
@@ -121,6 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lang = localStorage.getItem("site-language") || "vi";
   } catch (e) {}
   setLanguage(lang);
+  loadViews();
 
   document.getElementById("language-toggle")?.addEventListener("click", () => {
     setLanguage(document.documentElement.lang === "en" ? "vi" : "en");

@@ -1680,3 +1680,24 @@ body {
     gap: 3px;
   }
 }
+
+/* Song ngữ nội dung bài viết: ẩn khối không thuộc ngôn ngữ đang chọn */
+[data-lang][hidden] {
+  display: none !important;
+}
+
+/* Dòng thông tin bài viết: thời gian, số từ, lượt xem */
+.article-meta {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.post-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-views[hidden] {
+  display: none;
+}
